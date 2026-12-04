@@ -5,7 +5,7 @@ export async function onRequestGet({ params, env }) {
   if (!ID.test(params.id)) return json({ error: 'not-found' }, 404);
   const gift = await env.GIFTS.get(key(params.id));
   if (!gift) return json({ error: 'not-found' }, 404);
-  return new Response(gift.body, {
+  return new Response(gift, {
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600' },
   });
 }
